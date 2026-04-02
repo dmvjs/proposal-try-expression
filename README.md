@@ -143,6 +143,20 @@ No special-casing of thenables. Evaluation order is explicit.
 
 ---
 
+## V8 Prototype
+
+A working implementation runs in V8 behind `--harmony-try-expression`.
+
+```sh
+git clone https://github.com/dmvjs/v8 try-expression-v8 --branch harmony-try-expression --depth 1
+cd try-expression-v8
+# gclient sync, then:
+python3 tools/dev/gm.py arm64.debug d8   # or x64.debug on Intel
+out/arm64.debug/d8 --harmony-try-expression -e \
+  'print(JSON.stringify(try JSON.parse("bad")))'
+# {"ok":false,"error":{}}
+```
+
 ## Reference Implementation
 
 [`src/result.ts`](./src/result.ts) — userland Result type with composition primitives and a generator-based propagation workaround (`run`) that shows what the follow-on `?` operator would replace.
